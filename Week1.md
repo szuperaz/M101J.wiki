@@ -6,14 +6,14 @@
 
 ### Abstract
 
-We are going to build a blog engine, written in Java, which is conntected to a MongoDB database.
+We are going to build a blog engine, written in Java, which is connected to a MongoDB database.
 Since this course is a MongoDB cousre, most of the Java code is written for us, so we can concentrate on the database.
 
 ### Application architecture - Components
 * Database: MongoDB
 * Application:
-  * Spark framework: URL mapping
-  * Freemarker framework: HTML templates with placeholders 
+  * Spark framework: URL mapping, lightweight web framework
+  * Freemarker framework: Templating framework, we will use to create HTML templates with placeholders
   * MongoDB Java driver
     * Communicates with the database via TCP
 
@@ -32,7 +32,7 @@ Result: MongoDB scales better, than relational DBMS-es, but has less functionali
 
 ## Mongo program
 
-We can access the DBMS directly (without drivers) via the mongo shell program, which has a JavaScript interface.
+We can access the DBMS directly (without drivers) via the mongo shell program, which has a JavaScript interface. You can start mongo shell by typing `mongo` into the terminal.
 Information about it's methods: http://docs.mongodb.org/manual/reference/method/
 
 ## Playing with MongoDB
@@ -47,12 +47,14 @@ Note to self:
 ```
 * List avaiable databases: `show dbs` (Empty databases are not displayed)
 * Change to database: `use <database name>` (Creates if not exsists)
-* Save new item: `db.Collections.save(<JSON>)`
+* Save new item: `db.<Collection name>.save(<JSON>)`
+* List all collections of the database: `show collections`
 ```
 Use TAB for autocompletion
 ```
-* List items in a collection: `db.Collections.find()`
+* List items in a collection: `db.<Collection name>.find()`
 ```
+The documents we store in our database are placed in collections. A collection is like a table in a relational database, but it's schemaless and stores JSON documents instead of records.
 We can see, that every item has an attribute called _id, it is a unique identifier, generated if not given, an index is built on it.
 ```
 
@@ -65,7 +67,7 @@ MongoDB stores JSON-s, which stands for JavaScript Object Notation. It is a comm
 Syntax: http://json.org/
 
 ### Good to know
-* Using "" is not required (at least in MongoDB), but recommended
+* Using "" in the keys is not required (at least in MongoDB), but recommended
 * {} -> valid JSON
 * {"a" : {"a" : 1}} -> valid JSON
 
