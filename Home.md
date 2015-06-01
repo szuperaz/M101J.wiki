@@ -52,8 +52,9 @@ Note to self:
 Use TAB for autocompletion
 ```
 5. List items in a collection: `db.Collections.find()`
+```
 We can see, that every item has an attribute called _id, it is a unique identifier, generated if not given, an index is built on it.
-
+```
 
  
 
