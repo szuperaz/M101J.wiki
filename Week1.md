@@ -21,7 +21,7 @@ Since this course is a MongoDB cousre, most of the Java code is written for us, 
 
 ### What is MongoDB?
 * Non-rational database
-* Stores JSON-s
+* Stores JSON-s (actually BSON-s, which are the binary representation of JSON)
 * Documents can have hierarchy: nested lists and dictionaries
 * Schemaless
 * Lightweight
